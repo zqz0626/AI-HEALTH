@@ -120,3 +120,8 @@ logs/
 # Temporary files
 tmp/
 temp/
+reasonix.toml
+.reasonix/desktop-topic-created-at.json
+.reasonix/desktop-topic-title-sources.json
+.reasonix/desktop-topic-titles.json
+database/aihealth.sql
