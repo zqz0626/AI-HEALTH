@@ -1,0 +1,51 @@
+/* 响应式设计 */
+
+
+@media (max-width: 768px) {
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 20px;
+  }
+  
+  h2 {
+    font-size: 18px;
+  }
+  
+  .three-column-row,
+  .two-column-row {
+    flex-direction: column;
+  }
+  
+  .three-column-row > div,
+  .two-column-row > div,
+  .meal-container,
+  .time-container,
+  .calories-container {
+    flex: 1 1 100%;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .photo-preview-item {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .section-card-content {
+    padding: 24px;
+  }
+  
+  .image-modal-content {
+    width: 95vw;
+    height: 95vh;
+  }
+}

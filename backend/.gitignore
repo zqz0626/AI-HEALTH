@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+
+# Build files
+target/
+build/
+
+# IDE and editor files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# Environment variables
+.env
+.env.local
+
+# Dependency directories
+lib/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Log directories
+logs/
+log/
+
+# Deployment files
+deploy/
+
+# Backup files
+*.bak
+*.backup
+
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear

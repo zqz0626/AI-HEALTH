@@ -1,0 +1,386 @@
+/* 分析页面样式 - 复用 record.css 的基础样式 */
+
+/* 日期选择器样式 */
+.analysis__date-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.analysis__date-selector-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.analysis__time-range-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.analysis__time-range-btn:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+  background-color: rgba(var(--theme-color-rgb), 0.05);
+}
+
+.analysis__time-range-btn--active {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  border-color: var(--theme-color);
+  box-shadow: 0 2px 8px rgba(var(--theme-color-rgb), 0.3);
+}
+
+.analysis__time-range-btn--active:hover {
+  color: white;
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  border-color: var(--theme-color);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.4);
+}
+
+.analysis__date-selector-specific {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.analysis__date-selector-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.analysis__date-selector-group .custom-date-picker {
+  flex: 1;
+  min-width: 150px;
+}
+
+.analysis__date-selector-group .custom-date-picker input {
+  width: 100%;
+  min-width: 150px;
+}
+
+.analysis__date-selector-group label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 统计卡片网格 */
+.analysis__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* 统计卡片 */
+.analysis__stat-card {
+  background: linear-gradient(180deg, var(--bg-card) 0%, rgba(var(--theme-color-rgb), 0.05) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.analysis__stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-color), var(--theme-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.analysis__stat-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  border-color: var(--theme-color);
+}
+
+.analysis__stat-card:hover::before {
+  opacity: 1;
+}
+
+.analysis__stat-icon-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analysis__stat-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(var(--theme-color-rgb), 0.1), rgba(var(--theme-color-rgb), 0.05));
+  border-radius: 12px;
+  color: var(--theme-color);
+}
+
+.analysis__stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.analysis__stat-title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.analysis__stat-content {
+  padding: 12px 0;
+}
+
+.analysis__stat-value {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+
+.analysis__theme-value {
+  color: var(--theme-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.analysis__date-label {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(var(--theme-color-rgb), 0.1), rgba(var(--theme-color-rgb), 0.05));
+  color: var(--theme-color);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  margin-right: 4px;
+}
+
+.analysis__item-box {
+  display: inline-block;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: var(--font-size-xs);
+  border: 1px solid var(--border-color);
+}
+
+.analysis__separator {
+  color: var(--text-light);
+  margin: 0 2px;
+}
+
+.analysis__metric {
+  color: var(--theme-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.analysis__weight-change {
+  color: var(--theme-color);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 分析内容样式 */
+.analysis__heading {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 20px 0 10px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analysis__subheading {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin: 16px 0 8px 0;
+}
+
+.analysis__list {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.analysis__list-item {
+  margin: 6px 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.analysis__list-item::before {
+  content: '•';
+  color: var(--theme-color);
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+.analysis__star-spin {
+  color: var(--theme-color);
+  animation: starPulse 2s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .analysis__stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis__date-selector-options {
+    justify-content: center;
+  }
+
+  .analysis__date-selector-specific {
+    flex-direction: column;
+  }
+}
+
+/* 编辑表单样式 */
+.analysis__edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.analysis__edit-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.analysis__edit-label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.analysis__edit-input {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.analysis__edit-input:focus {
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.1);
+}
+
+.analysis__health-score-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analysis__health-score-input-field {
+  flex: 1;
+  max-width: 120px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+}
+
+.analysis__health-score-unit {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  min-width: 50px;
+}
+
+.analysis__edit-textarea {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  resize: vertical;
+  min-height: 200px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.analysis__edit-textarea:focus {
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.1);
+}
+
+.analysis__edit-textarea::placeholder {
+  color: var(--text-light);
+}
+
+@media (max-width: 480px) {
+  .analysis__stat-card {
+    padding: 16px;
+  }
+
+  .analysis__stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .analysis__stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .analysis__edit-form-group {
+    gap: 6px;
+  }
+
+  .analysis__edit-input {
+    padding: 10px 14px;
+  }
+
+  .analysis__edit-textarea {
+    padding: 14px;
+    min-height: 180px;
+  }
+
+  .analysis__health-score-input-field {
+    max-width: 100px;
+  }
+}
+
+

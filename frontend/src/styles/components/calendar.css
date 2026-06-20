@@ -1,0 +1,189 @@
+/* 日历组件样式 */
+.custom-date-picker,
+.custom-date-time-picker {
+  position: relative;
+}
+
+.custom-date-picker .form__input,
+.custom-date-time-picker .form__input {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  transition: all 0.3s ease;
+  width: 100%;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  text-align: left;
+  line-height: 48px;
+}
+
+.custom-date-picker .form__input:focus,
+.custom-date-time-picker .form__input:focus {
+  outline: none;
+  border-color: var(--theme-color, #4CAF50);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb, 76, 175, 80), 0.1);
+}
+
+/* 自定义日期输入框样式 */
+.custom-date-picker .form__input[type="date"] {
+  padding-right: 40px;
+  position: relative;
+}
+
+/* 隐藏默认的日期选择器图标 */
+.custom-date-picker .form__input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.3s ease;
+  background-color: #333;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  color: transparent;
+  width: 18px;
+  height: 18px;
+}
+
+.custom-date-picker .form__input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  transform: translateY(-50%) scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* 隐藏默认的日期输入框清除按钮 */
+.custom-date-picker .form__input[type="date"]::-webkit-clear-button {
+  display: none;
+}
+
+/* 隐藏默认的日期输入框下拉按钮 */
+.custom-date-picker .form__input[type="date"]::-webkit-inner-spin-button {
+  display: none;
+}
+
+/* 隐藏默认的日期输入框下拉按钮 */
+.custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+/* 自定义日期输入框文本样式 */
+.custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-text {
+  color: var(--text-primary);
+  padding: 0 4px;
+}
+
+.custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-month-field,
+.custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-day-field,
+.custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-year-field {
+  color: var(--text-primary);
+}
+
+/* 自定义日期时间输入框样式 */
+.custom-date-time-picker .form__input[type="datetime-local"] {
+  padding-right: 40px;
+  position: relative;
+}
+
+/* 隐藏默认的日期时间选择器图标 */
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 1;
+  transition: all 0.3s ease;
+  background-color: #333;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  color: transparent;
+  width: 18px;
+  height: 18px;
+}
+
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  transform: translateY(-50%) scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* 隐藏默认的日期时间输入框清除按钮 */
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-clear-button {
+  display: none;
+}
+
+/* 隐藏默认的日期时间输入框下拉按钮 */
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-inner-spin-button {
+  display: none;
+}
+
+/* 隐藏默认的日期时间输入框下拉按钮 */
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+/* 自定义日期时间输入框文本样式 */
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-text {
+  color: var(--text-primary);
+  padding: 0 4px;
+}
+
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-year-field,
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+.custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-minute-field {
+  color: var(--text-primary);
+}
+
+/* 夜间模式样式 */
+[data-theme="night"] .custom-date-picker .form__input,
+[data-theme="night"] .custom-date-time-picker .form__input {
+  background-color: var(--bg-tertiary) !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-primary) !important;
+  padding: 0 16px !important;
+  line-height: 48px !important;
+}
+
+[data-theme="night"] .custom-date-picker .form__input:focus,
+[data-theme="night"] .custom-date-time-picker .form__input:focus {
+  border-color: var(--theme-color) !important;
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.2) !important;
+}
+
+[data-theme="night"] .custom-date-picker .form__input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  background-color: white !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Cline x1='16' y1='2' x2='16' y2='6'%3E%3C/line%3E%3Cline x1='8' y1='2' x2='8' y2='6'%3E%3C/line%3E%3Cline x1='3' y1='10' x2='21' y2='10'%3E%3C/line%3E%3C/svg%3E") !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  mask-size: contain !important;
+  color: transparent !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+[data-theme="night"] .custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-text,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-text {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="night"] .custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-month-field,
+[data-theme="night"] .custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-day-field,
+[data-theme="night"] .custom-date-picker .form__input[type="date"]::-webkit-datetime-edit-year-field,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-year-field,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+[data-theme="night"] .custom-date-time-picker .form__input[type="datetime-local"]::-webkit-datetime-edit-minute-field {
+  color: var(--text-primary) !important;
+}

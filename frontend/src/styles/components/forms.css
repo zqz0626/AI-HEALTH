@@ -1,0 +1,1068 @@
+/* 全局表单样式 */
+.form__group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.form__group:hover {
+  transform: translateY(-2px);
+}
+
+.form__label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  transition: all 0.3s ease;
+  position: relative;
+  padding-left: 16px;
+}
+
+.form__label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-light));
+  box-shadow: 0 2px 6px rgba(var(--theme-color-rgb), 0.3);
+}
+
+.form__input {
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  transition: all 0.3s ease;
+  width: 100%;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  line-height: 48px;
+}
+
+.form__input::placeholder {
+  text-align: left;
+  color: var(--text-tertiary);
+}
+
+.form__input::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+  z-index: 0;
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+}
+
+.form__input:focus-within {
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+}
+
+.form__input:focus::before {
+  opacity: 1;
+  animation: shine 1s ease;
+}
+
+.form__input:hover {
+  border-color: var(--theme-color);
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+/* 输入框容器 */
+.input__container {
+  position: relative;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+
+
+/* 输入框内部图标容器 */
+.input__icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.3s ease;
+  font-size: 18px;
+}
+
+.form__input:focus + .input__icon {
+  color: var(--theme-color);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* 输入框图标按钮 */
+.input__icon-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  font-size: 18px;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.input__icon-btn:hover {
+  color: var(--theme-color);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.form__input:focus ~ .input__icon-btn {
+  color: var(--theme-color);
+}
+
+/* 左边图标的输入框容器 */
+.form__input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* 左边图标 */
+.form__input-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--theme-color);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* 右边图标 */
+.form__input-icon--right {
+  left: auto;
+  right: 15px;
+  cursor: pointer;
+}
+
+.form__input-icon--right:hover {
+  color: var(--theme-dark);
+  transform: scale(1.1);
+}
+
+/* 带左边图标的输入框 */
+.form__input-container .form__input {
+  padding-left: 45px;
+  padding-right: 16px;
+}
+
+/* 同时带左右图标的输入框 */
+.form__input-container .form__input-icon--right + .form__input {
+  padding-right: 45px;
+}
+
+/* 下拉选择框样式 - 现代风格 */
+select.form__input {
+  appearance: none;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  cursor: pointer;
+  padding: 0 52px 0 16px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  height: 48px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  width: 100%;
+  scrollbar-gutter: stable;
+}
+
+select.form__input::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: var(--theme-color);
+  pointer-events: none;
+}
+
+select.form__input::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+  z-index: 0;
+}
+
+select.form__input:hover {
+  border-color: var(--theme-color);
+}
+
+select.form__input:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+}
+
+select.form__input:focus-within {
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+}
+
+select.form__input:focus::before {
+  opacity: 1;
+  animation: shine 1s ease;
+}
+
+select.form__input:active {
+  transform: scale(0.98);
+}
+
+/* 下拉选项样式 */
+select.form__input option {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 14px 20px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all 0.3s ease;
+  border-radius: var(--border-radius-md);
+  margin: 4px 8px;
+  border: 1px solid transparent;
+}
+
+select.form__input option:hover {
+  background-color: rgba(var(--theme-color-rgb), 0.1);
+  color: var(--theme-color);
+  transform: translateX(6px);
+  border-color: rgba(var(--theme-color-rgb), 0.2);
+  box-shadow: 0 2px 8px rgba(var(--theme-color-rgb), 0.1);
+}
+
+select.form__input option:checked {
+  background-color: var(--theme-color);
+  color: white;
+  font-weight: var(--font-weight-semibold);
+  transform: translateX(6px);
+  border-color: var(--theme-color);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.3);
+}
+
+/* 下拉菜单滚动条样式 */
+select.form__input::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+select.form__input::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-full);
+}
+
+select.form__input::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  border-radius: var(--border-radius-full);
+  transition: var(--transition);
+}
+
+select.form__input::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+  transform: scale(1.1);
+}
+
+/* 禁用状态 */
+select.form__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bg-tertiary);
+}
+
+select.form__input:disabled:hover {
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+
+/* 为所有带图标的输入框添加右侧内边距 */
+input[type="number"].form__input,
+input[type="datetime-local"].form__input {
+  padding-right: 56px;
+  box-sizing: border-box;
+}
+
+/* 数字输入框样式 */
+input[type="number"].form__input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* 隐藏数字输入框的上下按钮 */
+input[type="number"].form__input::-webkit-inner-spin-button,
+input[type="number"].form__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 确保所有输入框的右侧内容都在框内 */
+input[type="number"],
+input[type="datetime-local"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 表单布局样式 */
+.form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.form__group--full-width {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+
+
+/* 数字输入框箭头样式 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+input[type="number"]:focus::-webkit-inner-spin-button,
+input[type="number"]:focus::-webkit-outer-spin-button {
+  color: var(--theme-color);
+}
+
+/* 表单提交容器 */
+.form__submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-sm);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* 通用两列布局 */
+.layout__two-column {
+  display: flex;
+  gap: var(--spacing-lg);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.layout__two-column > div {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__two-column > div label {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 通用三列布局 */
+.layout__three-column {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.layout__three-column > div {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__three-column > div label {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 饮食记录表单的三列布局 */
+.layout__three-column > .meal-container,
+.layout__three-column > .food-form__meal-container {
+  flex: 1;
+  min-width: 200px;
+}
+
+.layout__three-column > .time-container,
+.layout__three-column > .food-form__time-container {
+  flex: 1.5;
+  min-width: 250px;
+}
+
+.layout__three-column > .calories-container,
+.layout__three-column > .food-form__calories-container {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* 通用flex布局 */
+.layout__flex {
+  display: flex;
+  gap: var(--spacing-lg);
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.layout__flex > div {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__flex > div label {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 食物和量样式 */
+.food__items-container {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.food__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.food__item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.food__item .food__name-input {
+  flex: 2;
+  min-width: 0;
+}
+
+.food__item .food__amount-input {
+  flex: 1.5;
+  min-width: 0;
+}
+
+.food__name-input,
+.food__amount-input,
+.food__calories-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 48px 0 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  height: 48px;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+.food__name-input::placeholder,
+.food__amount-input::placeholder,
+.food__calories-input::placeholder {
+  text-align: left;
+  color: var(--text-tertiary);
+}
+
+/* 食物输入框容器 */
+.food__input-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  transition: all 0.3s ease;
+}
+
+.food__input-container:hover {
+  transform: translateY(-1px);
+}
+
+.food__calories-input {
+  min-width: 120px;
+  width: 140px;
+}
+
+.food__name-input:focus,
+.food__amount-input:focus,
+.food__calories-input:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+/* 运动项样式 */
+.exercise__items-container {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exercise__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.exercise__item:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.exercise__type-input,
+.exercise__duration-input,
+.exercise__calories-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 48px 0 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  height: 48px;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+.exercise__type-input::placeholder,
+.exercise__duration-input::placeholder,
+.exercise__calories-input::placeholder {
+  text-align: left;
+  color: var(--text-tertiary);
+}
+
+.exercise__calories-input {
+  min-width: 120px;
+  width: 140px;
+}
+
+.exercise__type-input:focus,
+.exercise__duration-input:focus,
+.exercise__calories-input:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+/* 动态表单项通用样式 */
+.form__items-container {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+}
+
+.form__item .form__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form__item .form__input:first-child {
+  flex: 2;
+}
+
+/* FoodForm 组件样式 */
+.food-form__items-container,
+.food__items-container {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.food-form__item,
+.food__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+}
+
+.food-form__item .form__input,
+.food-form__item .food__name-input,
+.food-form__item .food__amount-input,
+.food__item .food__name-input,
+.food__item .food__amount-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.food-form__item .form__input:first-child,
+.food__item .food__name-input {
+  flex: 2;
+}
+
+.food-form__item .food__amount-input,
+.food__item .food__amount-input {
+  flex: 1.5;
+}
+
+/* ExerciseForm 组件样式 */
+.exercise__items-container {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exercise__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  border: none;
+}
+
+.exercise__item .form__input,
+.exercise__item .exercise__type-input,
+.exercise__item .exercise__duration-input,
+.exercise__item .exercise__calories-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise__item .form__input:first-child,
+.exercise__item .exercise__type-input {
+  flex: 2;
+}
+
+/* 删除按钮通用样式 */
+.remove-item-btn,
+.food-form__remove-item-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.remove-item-btn:hover,
+.food-form__remove-item-btn:hover {
+  border-color: var(--error-color);
+  color: var(--error-color);
+  box-shadow: 0 0 0 4px rgba(var(--error-color-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+.remove-item-btn:active,
+.food-form__remove-item-btn:active {
+  transform: translateY(0);
+}
+
+/* 添加按钮通用样式 */
+.add-item-btn,
+.food-form__add-item-btn {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  color: var(--theme-color);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.add-item-btn:hover,
+.food-form__add-item-btn:hover {
+  border-color: var(--theme-color);
+  background-color: rgba(var(--theme-color-rgb), 0.05);
+}
+
+
+
+/* 表单提交按钮样式 - 使用次要按钮样式 */
+.form__submit-container .form__submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 0 32px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-width: 140px;
+}
+
+.form__submit-container .form__submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.form__submit-container .form__submit-btn:hover::before {
+  left: 100%;
+}
+
+.form__submit-container .form__submit-btn:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.2);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.form__submit-container .form__submit-btn svg {
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.form__submit-container .form__submit-btn:hover svg {
+  transform: scale(1.1);
+}
+
+/* 复选框样式 */
+.checkbox__container {
+  margin: var(--spacing-md) 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+  border-radius: var(--border-radius-lg);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.checkbox__container:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--theme-color);
+}
+
+.checkbox__container input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--theme-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.checkbox__container input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+
+.checkbox__container input[type="checkbox"]:checked {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.2);
+}
+
+.checkbox__container label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition);
+  margin: 0;
+  padding: 0;
+}
+
+.checkbox__container:hover label {
+  color: var(--theme-color);
+}
+
+/* 文本域样式 */
+.form__textarea {
+  box-sizing: border-box;
+  padding: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  transition: all 0.3s ease;
+  width: 100%;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  resize: vertical;
+  min-height: 120px;
+  text-align: left;
+}
+
+.form__textarea::placeholder {
+  text-align: left;
+  color: var(--text-tertiary);
+}
+
+.form__textarea:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--theme-color-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+/* 表单错误样式 */
+.form__error {
+  color: var(--error-color);
+  font-size: var(--font-size-xs);
+  margin-top: 6px;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 表单成功样式 */
+.form__success {
+  color: var(--success-color);
+  font-size: var(--font-size-xs);
+  margin-top: 6px;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .form__grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .layout__two-column,
+  .layout__three-column,
+  .layout__flex {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .layout__two-column > div,
+  .layout__three-column > div,
+  .layout__flex > div {
+    min-width: 100%;
+  }
+  
+  .food__item,
+  .exercise__item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .food__item .food__name-input,
+  .food__item .food__amount-input,
+  .food__calories-input,
+  .exercise__calories-input {
+    min-width: 100%;
+    width: 100%;
+  }
+  
+  .form__submit-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .form__submit-container button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .form__group {
+    margin-bottom: 16px;
+  }
+
+  .form__input,
+  .food__name-input,
+  .food__amount-input,
+  .food__calories-input,
+  .exercise__type-input,
+  .exercise__duration-input,
+  .exercise__calories-input {
+    height: 44px;
+    padding: 0 14px;
+    font-size: var(--font-size-sm);
+  }
+
+  .form__item,
+  .food-form__item,
+  .food__item,
+  .exercise__item {
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .form__item .form__input,
+  .food-form__item .form__input,
+  .food__item .food__name-input,
+  .food__item .food__amount-input,
+  .exercise__item .form__input,
+  .exercise__item .exercise__type-input,
+  .exercise__item .exercise__duration-input,
+  .exercise__item .exercise__calories-input {
+    flex: 1 1 45%;
+    min-width: 120px;
+  }
+
+  .remove-item-btn,
+  .food-form__remove-item-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .add-item-btn,
+  .food-form__add-item-btn {
+    height: 44px;
+  }
+
+  .form__submit-container .form__submit-btn {
+    height: 44px;
+    padding: 0 24px;
+  }
+
+  .checkbox__container {
+    padding: 12px;
+  }
+}
+

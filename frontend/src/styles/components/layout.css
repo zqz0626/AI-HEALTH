@@ -1,0 +1,152 @@
+/* Layout组件样式 */
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.layout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--theme-color-rgb), 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.layout__main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.layout__content {
+  flex: 1;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 滚动条样式 */
+.layout__content {
+  scrollbar-gutter: stable;
+}
+
+.layout__content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.layout__content::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-full);
+}
+
+.layout__content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  border-radius: var(--border-radius-full);
+  transition: var(--transition);
+}
+
+.layout__content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+  transform: scale(1.1);
+}
+
+/* 页面过渡动画 */
+.page-transition-enter-active,
+.page-transition-leave-active {
+  transition: all 0.3s ease;
+}
+
+.page-transition-enter-from,
+.page-transition-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* 加载动画 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid rgba(var(--theme-color-rgb), 0.2);
+  border-radius: 50%;
+  border-top-color: var(--theme-color);
+  animation: spin 1s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(var(--theme-color-rgb), 0.3);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .layout__content {
+    padding: var(--spacing-lg);
+  }
+  
+  .layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .layout__main-content {
+    min-height: calc(100vh - 80px);
+  }
+}
+
+@media (max-width: 480px) {
+  .layout__content {
+    padding: var(--spacing-md);
+  }
+  
+  .layout__main-content {
+    min-height: calc(100vh - 70px);
+  }
+}
+
+
+
+/* 平板设备 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .layout__content {
+    padding: var(--spacing-lg);
+    max-width: 100%;
+  }
+}
+
+/* 大屏幕设备 */
+@media (min-width: 1400px) {
+  .layout__content {
+    padding: var(--spacing-2xl);
+  }
+}

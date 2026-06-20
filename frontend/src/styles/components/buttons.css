@@ -1,0 +1,711 @@
+/* 全局按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  border: 1px solid var(--theme-color);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.4);
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-width: 120px;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-secondary:hover::before {
+  left: 100%;
+}
+
+.btn-secondary:hover {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.2);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.btn-secondary svg {
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.btn-secondary:hover svg {
+  transform: scale(1.1);
+}
+
+.btn-secondary span {
+  z-index: 1;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  color: var(--error-color);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-width: 120px;
+}
+
+.btn-danger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 67, 54, 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-danger:hover::before {
+  left: 100%;
+}
+
+.btn-danger:hover {
+  border-color: var(--error-color);
+  color: var(--error-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(244, 67, 54, 0.2);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+.btn-danger svg {
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.btn-danger:hover svg {
+  transform: scale(1.1);
+}
+
+.btn-danger span {
+  z-index: 1;
+}
+
+/* 提交按钮样式 */
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--theme-color) 0%, var(--theme-dark) 100%);
+  color: white;
+  border: 2px solid var(--theme-color);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.3);
+  min-width: 140px;
+  letter-spacing: 0.5px;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-submit:hover::before {
+  left: 100%;
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(var(--theme-color-rgb), 0.4);
+  background: linear-gradient(135deg, var(--theme-dark) 0%, var(--theme-color) 100%);
+}
+
+.btn-submit:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.3);
+}
+
+.btn-submit span {
+  z-index: 1;
+}
+
+/* 编辑和删除按钮样式 */
+.btn-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--theme-color);
+  color: var(--theme-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100px;
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-edit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-edit:hover::before {
+  left: 100%;
+}
+
+.btn-edit svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.btn-edit span {
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.4);
+}
+
+.btn-delete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--error-color);
+  color: var(--error-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100px;
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-delete::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 67, 54, 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-delete:hover::before {
+  left: 100%;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, var(--error-color), #d32f2f);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(244, 67, 54, 0.4);
+}
+
+/* 头部操作按钮样式 */
+.btn-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  border: 1px solid var(--theme-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-filter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-filter:hover::before {
+  left: 100%;
+}
+
+.btn-favorite-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  border: 1px solid var(--theme-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-favorite-text::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-favorite-text:hover::before {
+  left: 100%;
+}
+
+.btn-delete-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--error-color);
+  color: var(--error-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: auto;
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-delete-all::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 67, 54, 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-delete-all:hover::before {
+  left: 100%;
+}
+
+.btn-delete-all:hover {
+  background: linear-gradient(135deg, var(--error-color), #d32f2f);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(244, 67, 54, 0.4);
+}
+
+.btn-confirm-delete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--error-color);
+  color: var(--error-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100px;
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-confirm-delete::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 67, 54, 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-confirm-delete:hover::before {
+  left: 100%;
+}
+
+.btn-confirm-delete:hover {
+  background: linear-gradient(135deg, var(--error-color), #d32f2f);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(244, 67, 54, 0.4);
+}
+
+.btn-select-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+  border: 1px solid var(--theme-color);
+  padding: 0 20px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 44px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-select-all::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-select-all:hover::before {
+  left: 100%;
+}
+
+.btn-select-all:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.4);
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+}
+
+.btn-filter:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.4);
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+}
+
+.btn-favorite-text:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(var(--theme-color-rgb), 0.4);
+  background: linear-gradient(135deg, var(--theme-dark), var(--theme-color));
+}
+
+.btn-favorite-text.favorited {
+  background: linear-gradient(135deg, var(--theme-color), var(--theme-dark));
+  color: white;
+}
+
+.btn-favorite-text svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: var(--transition);
+  z-index: 1;
+}
+
+.btn-favorite-text.favorited svg {
+  fill: currentColor;
+  stroke: currentColor;
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* 收藏按钮样式 */
+.btn-favorite {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--border-radius-lg);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-primary);
+}
+
+.btn-favorite:hover {
+  background-color: rgba(var(--theme-color-rgb), 0.1);
+  color: var(--theme-color);
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.3);
+}
+
+.btn-favorite.favorited:hover {
+  background-color: rgba(var(--theme-color-rgb), 0.1);
+}
+
+.btn-favorite.favorited:hover svg {
+  fill: var(--theme-color);
+  stroke: var(--theme-color);
+  transform: scale(1.1);
+}
+
+.btn-favorite.favorited {
+  color: var(--theme-color);
+  background-color: rgba(var(--theme-color-rgb), 0.1);
+}
+
+.btn-favorite svg {
+  width: 20px;
+  height: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.btn-favorite.favorited svg {
+  fill: var(--theme-color);
+  stroke: var(--theme-color);
+  animation: pulse 0.5s ease-in-out;
+}
+
+/* 移除项目按钮 */
+.btn-remove-item {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-light);
+  padding: 0 12px;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 48px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-primary);
+}
+
+.btn-remove-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(244, 67, 54, 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-remove-item:hover::before {
+  left: 100%;
+}
+
+.btn-remove-item:hover {
+  background: linear-gradient(135deg, var(--error-color), #d32f2f);
+  color: white;
+  border-color: var(--error-color);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+}
+
+/* 添加项目按钮 */
+.btn-add-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 2px dashed var(--border-color);
+  color: var(--theme-color);
+  padding: 12px 24px;
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-add-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.btn-add-item:hover::before {
+  left: 100%;
+}
+
+.btn-add-item:hover {
+  border-color: var(--theme-color);
+  background-color: rgba(var(--theme-color-rgb), 0.05);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-style: solid;
+}
+
+/* 动画效果 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

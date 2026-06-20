@@ -1,0 +1,242 @@
+/* Sidebar组件样式 */
+.sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-right: 2px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰元素 */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--theme-color), var(--theme-light));
+}
+
+.sidebar__logo {
+  padding: var(--spacing-lg);
+  border-bottom: 2px solid var(--border-light);
+  text-align: center;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--theme-color) 0%, var(--theme-light) 100%);
+  position: relative;
+  overflow: hidden;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.8s ease;
+}
+
+.sidebar__logo:hover::before {
+  left: 100%;
+  animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.sidebar__logo h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+  letter-spacing: 1px;
+}
+
+.sidebar__nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  padding: var(--spacing-md) 0;
+}
+
+.sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  padding: 16px var(--spacing-lg);
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  margin: 2px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.sidebar__nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(var(--theme-color-rgb), 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.sidebar__nav-item:hover::before {
+  left: 100%;
+}
+
+.sidebar__nav-item:hover {
+  background: linear-gradient(90deg, rgba(var(--theme-color-rgb), 0.1), transparent);
+  color: var(--theme-color);
+  transform: translateX(6px);
+  box-shadow: 0 4px 12px rgba(var(--theme-color-rgb), 0.15);
+}
+
+.sidebar__nav-item.active {
+  background: linear-gradient(90deg, var(--theme-color), var(--theme-light));
+  color: white;
+  box-shadow: 0 4px 16px rgba(var(--theme-color-rgb), 0.3);
+  transform: translateX(8px);
+}
+
+.sidebar__nav-item.active::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.sidebar__nav-item.active:hover {
+  background: linear-gradient(90deg, var(--theme-dark), var(--theme-color));
+  transform: translateX(10px);
+}
+
+.sidebar__nav-icon {
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  color: inherit;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.sidebar__nav-item:hover .sidebar__nav-icon {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 0 6px rgba(var(--theme-color-rgb), 0.4));
+}
+
+.sidebar__nav-item.active .sidebar__nav-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+}
+
+.sidebar__nav-text {
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  color: inherit;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar__nav-item.active .sidebar__nav-text {
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 2px solid var(--border-color);
+    padding: 0 var(--spacing-md);
+  }
+  
+  .sidebar__logo {
+    display: none;
+  }
+  
+  .sidebar__nav-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    padding: var(--spacing-sm) 0;
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+  }
+  
+  .sidebar__nav-item {
+    flex-direction: column;
+    padding: var(--spacing-sm);
+    margin: 0 var(--spacing-xs);
+    border-radius: 8px;
+    min-width: 60px;
+    text-align: center;
+  }
+  
+  .sidebar__nav-icon {
+    margin-right: 0;
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .sidebar__nav-text {
+    font-size: 11px;
+  }
+  
+  .sidebar__nav-item:hover {
+    transform: translateY(-4px);
+  }
+  
+  .sidebar__nav-item.active {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar__nav-item {
+    padding: 8px;
+    min-width: 50px;
+  }
+  
+  .sidebar__nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .sidebar__nav-text {
+    font-size: 10px;
+  }
+  
+  .sidebar {
+    padding: 0 var(--spacing-sm);
+  }
+}
+

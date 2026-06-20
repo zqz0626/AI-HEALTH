@@ -1,0 +1,50 @@
+/* 主样式文件 - 导入所有样式模块 */
+
+/* 基础样式 */
+@import './variables.css';
+@import './reset.css';
+
+/* 组件样式 */
+@import './components/app.css';
+@import './components/buttons.css';
+@import './components/cards.css';
+@import './components/calendar.css';
+@import './pages/dashboard.css';
+@import './components/analysis.css';
+@import './components/forms.css';
+@import './components/header.css';
+@import './components/image-cropper.css';
+@import './components/layout.css';
+@import './components/modals.css';
+@import './components/sidebar.css';
+@import './components/lazy-load.css';
+
+/* 布局样式 */
+@import './layouts/grid.css';
+@import './layouts/responsive.css';
+
+/* 页面样式 */
+@import './pages/login.css';
+@import './pages/record.css';
+@import './pages/settings.css';
+@import './pages/profile.css';
+
+/* 主题样式 - 最后加载以覆盖页面样式 */
+@import './themes/dark.css';
+
+/* 工具样式 */
+@import './utils/animations.css';
+
+/* AI Badge */
+.ai-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  margin-left: 6px;
+  vertical-align: middle;
+  line-height: 1.4;
+}
