@@ -1,5 +1,5 @@
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -8,26 +8,23 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Build and deployment files
-dist
-dist-ssr
+dist/
+dist-ssr/
+build/
+target/
+deploy/
 *.local
 
 # Node.js dependencies
-node_modules
+node_modules/
 
 # Java dependencies
-target
-
-# IDE and editor files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.class
+*.jar
+*.war
+*.ear
+*.jar.*
+*.war.*
 
 # Environment variables
 .env
@@ -36,21 +33,31 @@ target
 .env.test.local
 .env.production.local
 
-# Log directories
-logs/
-log/
+# IDE and editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.ipr
+*.iws
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.classpath
+.project
+.settings/
 
-# Deployment files
-deploy/
-build/
+# OS generated files
+.DS_Store
+Thumbs.db
 
 # Temporary files
 *.tmp
 *.temp
-
-# OS generated files
-Thumbs.db
-.DS_Store
+tmp/
+temp/
 
 # Database files
 *.db
@@ -61,65 +68,13 @@ Thumbs.db
 *.bak
 *.backup
 
-# Compiled files
-*.class
-*.jar
-*.war
-*.ear
-
-# Dependency directories
-vendor/
-lib/
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
 # Local configuration files
 local.properties
 
 # Gradle
 .gradle/
-build/
 
-# Maven
-target/
-
-# SBT
-target/
-
-# IntelliJ IDEA
-.idea/
-*.iml
-*.ipr
-*.iws
-
-# Eclipse
-.classpath
-.project
-.settings/
-
-# NetBeans
-nbproject/private/
-build/
-dist/
-
-# Visual Studio Code
-.vscode/
-
-# Log files
-logs/
-*.log
-
-# Temporary files
-tmp/
-temp/
+# Project-specific
 reasonix.toml
 .reasonix/desktop-topic-created-at.json
 .reasonix/desktop-topic-title-sources.json
