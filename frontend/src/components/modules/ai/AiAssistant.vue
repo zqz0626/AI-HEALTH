@@ -538,6 +538,9 @@ onMounted(async () => {
     await clearChatStorage()
     chatHistory.value = []
     await initNewChat()
+    // 首次加载时查询天气并发送通知
+    const weather = await fetchTodayWeather()
+    sendWeatherNotification(weather)
     // 保存当前用户
     if (username) {
       localStorage.setItem('aiAssistantChatUser', username)
@@ -740,9 +743,6 @@ const initNewChat = async () => {
     isUser: false
   }]
   saveCurrentChat()
-  // 仍查询天气并发送到通知中心，但聊天窗口保持原有欢迎语
-  const weather = await fetchTodayWeather()
-  sendWeatherNotification(weather)
 }
 
 // 保存历史记录到数据库
