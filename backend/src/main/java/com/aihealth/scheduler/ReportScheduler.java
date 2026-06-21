@@ -110,8 +110,16 @@ public class ReportScheduler {
 
                     // 创建通知
                     try {
-                        String notificationTitle = "您的" + reportType + "已生成";
-                        String notificationContent = notificationTitle + "，点击查看详情";
+                        String assistantName = (user.getAiAssistantName() != null && !user.getAiAssistantName().trim().isEmpty())
+                                ? user.getAiAssistantName().trim() : "AI小助手";
+                        String healthLevel = result.getOrDefault("healthLevel", "未评价").toString();
+                        String notificationTitle = assistantName + " · " + reportType + "已生成";
+                        String notificationContent = String.format(
+                                "你的%s健康报告（%s ~ %s）已生成完毕，综合评价为【%s】。" +
+                                "报告基于你近期的饮食、运动、睡眠、情绪和体重数据生成，" +
+                                "包含了详细的健康评价、个性化建议和改进方向。" +
+                                "点击通知可以查看完整报告详情。",
+                                reportType, startDate, endDate, healthLevel);
                         notificationService.createNotification(username, notificationTitle, notificationContent, typeKey, reportId);
                     } catch (Exception e) {
                         logger.warn("创建通知失败 - 用户: {}, 错误: {}", username, e.getMessage());

@@ -364,17 +364,26 @@ const markAllAsRead = async () => {
   try {
     const username = localStorage.getItem('username')
     if (!username) return
-    await healthService.notifications.markAllAsRead(username)
+    const targetIds = filteredNotifications.value.filter(n => !n.read).map(n => n.id)
+    if (targetIds.length === 0) {
+      showToast('没有未读通知')
+      return
+    }
+    // 逐条标记已读
+    await Promise.all(targetIds.map(id =>
+      healthService.notifications.markAsRead(id)
+    ))
+    // 更新本地状态
     notifications.value.forEach(n => {
-      if (!n.read) {
+      if (targetIds.includes(n.id)) {
         n.read = true
-        n.locked = false // 一键已读会解锁未读通知
+        n.locked = false
       }
     })
-    showToast('已全部标记为已读')
+    showToast(`已标记 ${targetIds.length} 条通知为已读`)
     emitNotificationUpdated()
   } catch (err) {
-    console.error('标记全部已读失败:', err)
+    console.error('标记已读失败:', err)
     showToast('操作失败，请稍后重试', 'error')
   } finally {
     markingAll.value = false
@@ -424,24 +433,35 @@ const deleteOne = async (notif) => {
 }
 
 const deleteAll = async () => {
-  const lockedCount = notifications.value.filter(n => n.locked).length
-  const deletableCount = notifications.value.length - lockedCount
-  if (deletableCount === 0) {
-    showToast('所有通知均已上锁，无法删除', 'error')
+  const scopeLabel = searchKeyword.value.trim() ? '当前筛选结果中' : ''
+  const deletable = filteredNotifications.value.filter(n => !n.locked)
+  const lockedInScope = filteredNotifications.value.filter(n => n.locked)
+  if (deletable.length === 0) {
+    const msg = lockedInScope.length > 0
+      ? `${scopeLabel}所有通知均已上锁，无法删除`
+      : `${scopeLabel}没有可删除的通知`
+    showToast(msg, 'error')
     return
   }
   deletingAll.value = true
   try {
     const username = localStorage.getItem('username')
     if (!username) return
-    const result = await healthService.notifications.deleteAllNotifications(username)
-    notifications.value = notifications.value.filter(n => n.locked)
-    const skipped = result?.skipped || lockedCount
-    showToast(skipped > 0 ? `已删除未上锁通知，${skipped} 条上锁通知已保留` : '全部通知已删除')
+    const targetIds = deletable.map(n => n.id)
+    // 逐条删除
+    await Promise.all(targetIds.map(id =>
+      healthService.notifications.deleteNotification(id, username)
+    ))
+    // 更新本地状态
+    notifications.value = notifications.value.filter(n => !targetIds.includes(n.id))
+    const skipped = lockedInScope.length
+    let msg = `已删除${deletable.length} 条通知`
+    if (skipped > 0) msg += `，${skipped} 条上锁通知已保留`
+    showToast(msg)
     emitNotificationUpdated()
   } catch (err) {
-    console.error('删除全部通知失败:', err)
-    showToast('删除失败，请稍后重试', 'error')
+    console.error('删除通知失败:', err)
+    showToast('操作失败，请稍后重试', 'error')
   } finally {
     deletingAll.value = false
   }
