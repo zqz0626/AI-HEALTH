@@ -21,7 +21,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          收藏
+          {{ pendingFavorite ? '再次点击确认' : '收藏' }}
         </button>
         <button v-if="filteredRecords.length > 0 && !deleteMode" @click="deleteMode = true" class="btn-danger">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -766,22 +766,36 @@ const toggleFavorite = (record) => {
 }
 
 // 切换所有记录的收藏状态
+const pendingFavorite = ref(false)
+let lastFavoriteClickTime = 0
+
 const toggleAllFavorites = async () => {
+  const now = Date.now()
+
+  if (!pendingFavorite.value || now - lastFavoriteClickTime > 500) {
+    pendingFavorite.value = true
+    lastFavoriteClickTime = now
+    const allFavorited = filteredRecords.value.every(record => record.favorited)
+    showToast(allFavorited ? '再次点击确认取消全部收藏' : '再次点击确认全部收藏')
+    setTimeout(() => { pendingFavorite.value = false }, 500)
+    return
+  }
+
+  pendingFavorite.value = false
   try {
-    // 检查是否所有记录都已收藏
     const allFavorited = filteredRecords.value.every(record => record.favorited)
     const newFavoriteState = !allFavorited
-    
+
     // 先更新本地状态，提供即时反馈
     filteredRecords.value.forEach(record => {
       record.favorited = newFavoriteState
     })
-    
+
     // 为每条记录调用API更新收藏状态
     const updatePromises = filteredRecords.value.map(record => {
       return healthService.aiAnalysis.toggleFavorite(record.id, newFavoriteState)
     })
-    
+
     await Promise.all(updatePromises)
     showToast(newFavoriteState ? '已全部添加收藏' : '已全部取消收藏')
   } catch (error) {
